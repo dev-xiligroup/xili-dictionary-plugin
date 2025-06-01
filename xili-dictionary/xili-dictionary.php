@@ -4,13 +4,13 @@ Plugin Name: xili-dictionary
 Plugin URI: http://dev.xiligroup.com/xili-dictionary/
 Description: A tool using WordPress CPT and taxonomy for localized themes or multilingual themes managed by xili-language - a powerful tool to create .mo file(s) on the fly in the theme's folder and more... - ONLY for >= WP 4.6.1 -
 Author: dev.xiligroup - MS
-Version: 2.14.11
+Version: 2.14.12
 Author URI: http://dev.xiligroup.com
 License: GPLv2
 Text Domain: xili-dictionary
 Domain Path: /languages/
 */
-
+# 2.14.12 - 250601 - fixes sanitize and xss nonce in admin !
 # 2.14.11 - 190621 - fixes js metabox
 # 2.14.10 - 190605 - WPCS and main class splitted in Traits
 

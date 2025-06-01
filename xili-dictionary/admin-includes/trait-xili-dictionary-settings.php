@@ -1344,15 +1344,17 @@ trait Xili_Dictionary_Settings {
 	/**
 	 * @updated 1.0.2
 	 * manage files
+	 *  add nonce
 	 */
 	public function metabox_import_export_files( $data ) {
 		extract( $data );
 		$default_lang_get = ( $this->get_wplang() ) ? '&amp;' . QUETAG . '=' . $this->get_wplang() : '';
+		$wp_nonce_param = wp_create_nonce('imp_dic') ;
 		?>
 		<h4 id="manage_file"><?php esc_html_e( 'The files', 'xili-dictionary' ); ?></h4>
 		<a class="action-button blue-button" href="<?php echo $this->xd_settings_page . '&amp;action=export'; ?>" title="<?php esc_html_e( 'Create or Update mo file in current theme folder', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Build mo file', 'xili-dictionary' ); ?></a>
-		&nbsp;<br /><?php esc_html_e( 'Import po/mo file', 'xili-dictionary' ); ?>:<a class="small-action-button" href="edit.php?post_type=<?php echo XDMSG ?>&amp;page=import_dictionary_page&amp;extend=po<?php echo$default_lang_get; ?>" title="<?php esc_html_e( 'Import an existing .po file from current theme folder', 'xili-dictionary' ); ?>">PO</a>
-		<a class="small-action-button" href="edit.php?post_type=<?php echo XDMSG; ?>&amp;page=import_dictionary_page&amp;extend=mo<?php echo$default_lang_get; ?>" title="<?php esc_html_e( 'Import an existing .mo file from current theme folder', 'xili-dictionary' ); ?>">MO</a><br />
+		&nbsp;<br /><?php esc_html_e( 'Import po/mo file', 'xili-dictionary' ); ?>:<a class="small-action-button" href="edit.php?post_type=<?php echo XDMSG ?>&amp;page=import_dictionary_page&amp;_wpnonce=<?php echo $wp_nonce_param; ?>&amp;extend=po<?php echo$default_lang_get; ?>" title="<?php esc_html_e( 'Import an existing .po file from current theme folder', 'xili-dictionary' ); ?>">PO</a>
+		<a class="small-action-button" href="edit.php?post_type=<?php echo XDMSG; ?>&amp;page=import_dictionary_page&amp;_wpnonce=<?php echo $wp_nonce_param; ?>&amp;extend=mo<?php echo$default_lang_get; ?>" title="<?php esc_html_e( 'Import an existing .mo file from current theme folder', 'xili-dictionary' ); ?>">MO</a><br />
 		&nbsp;<br /><a class="action-button grey-button" href="<?php echo $this->xd_settings_page . '&amp;action=exportpo'; ?>" title="<?php esc_html_e( 'Create or Update po file in current theme folder', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Build po file', 'xili-dictionary' ); ?></a>
 		<br /><a class="action-button grey-button" href="edit.php?post_type=<?php echo XDMSG; ?>&amp;page=download_dictionary_page" title="<?php esc_html_e( 'Download po or file to your computer', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Download file', 'xili-dictionary' ); ?></a>
 
@@ -1370,7 +1372,7 @@ trait Xili_Dictionary_Settings {
 
 		<h4 id="manage_dictionary"><?php esc_html_e( 'Dictionary in database', 'xili-dictionary' ); ?></h4>
 			<a class="action-button grey-button" href="edit.php?post_type=<?php echo XDMSG; ?>&amp;page=erase_dictionary_page" title="<?php esc_html_e( 'Erase selected msg of dictionary ! (but not .mo or .po files)', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Erase (selection of) msg', 'xili-dictionary' ); ?></a>
-			<a class="action-button grey-button" href="edit.php?post_type=<?php echo XDMSG; ?>&amp;page=import_dictionary_page&amp;scan=sources" title="<?php esc_html_e( 'Import translatable texts from files', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Import texts from source files', 'xili-dictionary' ); ?></a>
+			<a class="action-button grey-button" href="edit.php?post_type=<?php echo XDMSG; ?>&amp;page=import_dictionary_page&amp;_wpnonce=<?php echo $wp_nonce_param; ?>&amp;scan=sources" title="<?php esc_html_e( 'Import translatable texts from files', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Import texts from source files', 'xili-dictionary' ); ?></a>
 		<?php if ( isset( $_GET['test'] ) ) { /* during testing phase 2.3.5 */ ?>
 		<h4 id="manage_dictionary"><?php esc_html_e( 'Selection of plugin’s msgs for front-end', 'xili-dictionary' ); ?></h4>
 			<a class="action-button grey-button" href="<?php echo $this->xd_settings_page . '&amp;action=importpluginmsgs'; ?>" title="<?php esc_html_e( 'Import translatable texts for current active plugin', 'xili-dictionary' ); ?>"><?php esc_html_e( 'Import texts from plugins', 'xili-dictionary' ); ?></a>

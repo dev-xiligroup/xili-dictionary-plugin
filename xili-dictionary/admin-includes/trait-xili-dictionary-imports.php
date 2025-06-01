@@ -14,6 +14,10 @@ trait Xili_Dictionary_Imports {
 	*
 	*/
 	public function xili_dictionary_import() {
+		/* check
+		 * 
+		 */
+		check_admin_referer('imp_dic');
 		?>
 
 		<div class="wrap">
