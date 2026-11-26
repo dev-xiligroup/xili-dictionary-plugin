@@ -1,4 +1,7 @@
 # xili-dictionary-plugin
+
+**In light of technical and other developments, after more than 15 years, the development of WordPress extensions has been discontinued and has been closed in the Wordpress Plugin Directory. Here, The pages here are still being kept for historical archival purposes.**
+
 Online translation tool (dictionary) for translation ready plugin and multilingual plugin (xili-language) for WordPress since 2009
 
 The readme file is now one of the files of plugin opened for GitHub contributors to improve this content in english.
